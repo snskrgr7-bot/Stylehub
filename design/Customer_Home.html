@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StyleHub — Customer Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c493552c0d93a726===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#C9A45C',
+        'on-primary': '#261900',
+        'primary-container': '#412D00',
+        'on-primary-container': '#FFDEA4',
+        'surface': '#111111',
+        'surface-container-low': '#161616',
+        'surface-container': '#1B1B1B',
+        'surface-container-high': '#242424',
+        'surface-container-highest': '#313030',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#B5B5B5',
+        'outline': '#474646',
+        'outline-variant': '#313030',
+        'success': '#22A06B',
+        'on-success': '#002112',
+        'success-container': '#003822',
+        'on-success-container': '#86F9BC',
+        'error': '#E05252',
+        'on-error': '#400005',
+        'error-container': '#68000E',
+        'on-error-container': '#FFDAD7',
+        'gold-tint-70': '#CBA65E',
+        'gold-tint-80': '#E8C176',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'hindi-title': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'hindi-body': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-screen w-full max-w-md mx-auto bg-surface flex flex-col pb-24">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-page-margin py-3 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand + Location -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-DEFAULT bg-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px] text-on-primary" style="font-variation-settings: &#39;FILL&#39; 1;">content_cut</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-on-surface tracking-tight" data-design-text-token="title-md">StyleHub</span>
+            <button type="button" class="flex items-center gap-1 text-left group">
+              <span class="material-symbols-outlined text-[14px] text-primary">location_on</span>
+              <span id="location-label" class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Meenakshi Chowk, Narmadapuram</span>
+              <span class="material-symbols-outlined text-[14px] text-on-surface-variant">expand_more</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Language Switcher + Notifications + Profile -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="lang-toggle" type="button" onclick="toggleLanguage()" class="min-h-[36px] px-2.5 rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary transition-colors duration-state-change">
+            <span id="lang-label" data-design-text-token="label-sm">EN | हिं</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-primary absolute top-2.5 right-2.5"></span>
+          </button>
+          <a href="#profile" aria-label="Customer Profile" class="w-10 h-10 rounded-full overflow-hidden border border-primary shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7LnCYt0f21guaXxT__vOo_Q2W4zdxLloHOA5JsPjvmo9QmA230zPe7kbeTjyTObBBgc0smulepIbNKdzkFphyBfPxxH9TM_5vPx532CDXt8t0g2T79GOPM-A2beHUVjS32bd69ShjDHrLangg6eVsk7TVL-FMNpX4mvZCQvWBdcN4PcjNWQwxLmOfV-eaHrtxEwUsgKGjW2Uuf7kbNfK8QiO23gzPSbbDfPv9cb4OJvdlOi-yIOqx" alt="Rohan Sharma" class="w-full h-full object-cover" data-stitch-original-src="49e0a9e1541ab4a1===../../images/customer_avatar.jpg">
+          </a>
+        </div>
+      </div>
+
+      <!-- Search Bar Trigger -->
+      <a href="../search-salons/SearchSalons.html" class="flex items-center gap-3 min-h-[44px] px-3.5 rounded-DEFAULT bg-surface-container-high border border-outline-variant hover:border-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px] text-on-surface-variant">search</span>
+        <span id="search-placeholder" class="font-body text-body-md text-on-surface-variant flex-1" data-design-text-token="body-md">Search salons, fade, beard trim...</span>
+        <span class="material-symbols-outlined text-[20px] text-primary">tune</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg flex flex-col gap-section">
+
+      <!-- Promotional Banner -->
+      <section aria-label="Special Promotion">
+        <a href="../salon-details/SalonDetails.html" class="relative block rounded-md overflow-hidden border border-outline-variant bg-surface-container">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrArxHO-4-b0nYmfRIMbOhVt9P2zR--pXHzl4FALOGmOIEjrK9Zs7EtAQirPzadBxx-OZYFTLm-1FkLZD3da4EaFU0JL39jxVJ1PP5Ut4H1yL6SBdB9pFkOgfO1gCSFWN7WS450keuQknvvJX_29vnr8_gO0NjZ8MDDKhDyCJaee-Ju4q1BMv4JIY_XGuyDZEcYBkqn269I9lS7_ot-Hvv2pWe42R0oYsHJf-iyCsp0uwgKcEEPgBXTNnOFPsmyY" alt="Master barber crafting a sharp skin fade" class="w-full h-44 object-cover" data-stitch-original-src="cfa05080c5a1ab26===../../images/promo_grooming_banner.jpg">
+          <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/80 to-transparent p-4 flex flex-col justify-between">
+            <span class="self-start px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">NARMADAPURAM LAUNCH</span>
+            <div class="flex flex-col gap-1 max-w-[240px]">
+              <h1 id="hero-title" class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Flat 20% Off First Haircut &amp; Beard</h1>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Use code <span class="font-mono text-primary">NARMADA20</span> • Valid today</p>
+            </div>
+          </div>
+        </a>
+      </section>
+
+      <!-- Popular Services -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="sec-services" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Popular Services</h2>
+          <a href="../salon-details/SalonDetails.html" class="font-label text-label-md text-primary" data-design-text-token="label-md">See all</a>
+        </div>
+        <div class="grid grid-cols-4 gap-2.5">
+          <a href="../salon-details/SalonDetails.html" class="flex flex-col items-center gap-2 p-2.5 rounded-DEFAULT bg-surface-container border border-outline-variant hover:border-primary transition-colors">
+            <div class="w-11 h-11 rounded-full bg-primary-container flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[22px]">content_cut</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface text-center" data-design-text-token="label-sm">Haircut</span>
+          </a>
+          <a href="../salon-details/SalonDetails.html" class="flex flex-col items-center gap-2 p-2.5 rounded-DEFAULT bg-surface-container border border-outline-variant hover:border-primary transition-colors">
+            <div class="w-11 h-11 rounded-full bg-primary-container flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[22px]">face_retouching_natural</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface text-center" data-design-text-token="label-sm">Beard</span>
+          </a>
+          <a href="../salon-details/SalonDetails.html" class="flex flex-col items-center gap-2 p-2.5 rounded-DEFAULT bg-surface-container border border-outline-variant hover:border-primary transition-colors">
+            <div class="w-11 h-11 rounded-full bg-primary-container flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[22px]">spa</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface text-center" data-design-text-token="label-sm">Facial</span>
+          </a>
+          <a href="../salon-details/SalonDetails.html" class="flex flex-col items-center gap-2 p-2.5 rounded-DEFAULT bg-surface-container border border-outline-variant hover:border-primary transition-colors">
+            <div class="w-11 h-11 rounded-full bg-primary-container flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[22px]">self_improvement</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface text-center" data-design-text-token="label-sm">Massage</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Nearby Salons -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="sec-nearby" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Nearby Salons</h2>
+          <a href="../search-salons/SearchSalons.html" class="font-label text-label-md text-primary" data-design-text-token="label-md">Map view</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Salon Card 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-40">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkX9JHab86nQg5LTMJeqZg4tGSa_hPWaY1XdwDakongTxcCcn2R937fLudYZ0RHjbY027cMLI7wd54X1J15sJNZwP3pjeQ8VKU55C0LS313QyzxkPREQPuySZ30GWml37mg8GkLkIsZl4Xf8liI0_4nmLqw5jPV7fLQkvkmzGEUyP-0qQvaFs_B3TLPinfnJFICOOruw0N1X0gLBJZjnO3lrg4HGmBxe_BtCYAPQQI-aZjPZ7Cu513SCg" alt="Royal Crown Men&#39;s Studio" class="w-full h-full object-cover" data-stitch-original-src="54f520caea3c2d3d===../../images/salon_royal_crown.jpg">
+              <button type="button" aria-label="Save to favourites" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/80 border border-outline-variant flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;">favorite</span>
+              </button>
+              <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Open Now</span>
+            </div>
+            <div class="p-4 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Royal Crown Men&#39;s Studio</h3>
+                    <span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Salon">verified</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Meenakshi Chowk • 0.6 km away</p>
+                </div>
+                <span class="px-2 py-1 rounded-sm bg-surface-container-high font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">★ 4.9</span>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Starts at</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹149</span>
+                </div>
+                <a href="../salon-details/SalonDetails.html" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:bg-gold-tint-80 transition-colors">
+                  <span data-design-text-token="label-lg">View Details</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Salon Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <div class="relative h-40">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrADbPC9yN8DmW2-xPBWpYKoUkMHYcuJ6oE-X1p2ouItvy0E3kfUw2ObxQTrxmM6DvuBJC2sSQ7lnjEWr4O1W-xIV5ec2tIS1TqYmH0-d6dbdjvIDqgF52m8JoCaTjqp1mqjs9WasxlVvrX1_kXs2ERFC2BwhCROKAEknJCSRvih2bpWPGfBwBLLBzyinIHyhhLek6PcZjEMI9BaxkGY4h9N6xC0F4YEgL0Ck2QIPeqi5lfEZIh0j_R67y8wGEA" alt="Narmada Gents Lounge" class="w-full h-full object-cover" data-stitch-original-src="f174d2087fd936df===../../images/salon_narmada_lounge.jpg">
+              <button type="button" aria-label="Save to favourites" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface/80 border border-outline-variant flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[18px]">favorite</span>
+              </button>
+              <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Open Now</span>
+            </div>
+            <div class="p-4 flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Narmada Gents Lounge</h3>
+                  <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Sadar Bazar • 1.2 km away</p>
+                </div>
+                <span class="px-2 py-1 rounded-sm bg-surface-container-high font-label text-label-md text-primary tabular-nums" data-design-text-token="label-md">★ 4.7</span>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Starts at</span>
+                  <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹120</span>
+                </div>
+                <a href="../salon-details/SalonDetails.html" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-DEFAULT bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg hover:border-primary transition-colors">
+                  <span data-design-text-token="label-lg">View Details</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Popular Haircuts -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="sec-haircuts" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Popular Haircuts</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Trending in MP</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <a href="../salon-details/SalonDetails.html" class="rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAZWaCGKAOZDF7uI2Rzio6YHB0pR1ziiru_r2X7Yyxi4gpvjIzHn3JvqYSfhiewPsFDTkGyyPMuOpeg5DGADkSpfBtucCbe_ltOmB3JQ2z9Nq18QI9lGY5i1jELhk-oUgFFgnWa-JNxWvDNF4fDMhS-x1jP3p6eWmT-gkOxY-Y8YTTngDY5JeT9T6_aof3HxmlUdUqa3HtO7VSsLeeu_kA_6uFmxao8iP-qVEEz_mBllBYR6Vo6qa1Tss" alt="Mid Skin Fade with Beard" class="w-full h-36 object-cover" data-stitch-original-src="363e66e2215e7880===../../images/haircut_skin_fade.jpg">
+            <div class="p-3 flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mid Skin Fade</span>
+              <span class="font-body text-body-sm text-primary tabular-nums" data-design-text-token="body-sm">From ₹249 • 35 min</span>
+            </div>
+          </a>
+          <a href="../salon-details/SalonDetails.html" class="rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDffm9YXmZLub_81mQCOKK3CCvOzknYXro3t-f0Z9z_8E5C2vm7pBOzlgeJd3tUfHjX35Q1sQ3MUS55a0aOtiYhgif76RzcJlMwMP14REvaU6lgBFUVPBdelIXq0UUzmd1LZ-MHyWp0bLbfoUGUsq4zOYCOli44nfIUEUYEXAw-HiBJBujKDTWmGJ9ewXzLHr3DN9uMqTPdIbr1lyLsdL8kqmcMS_LI3c5-s-8tzbbyAolbLvcOdhP_YSO-Ozet" alt="Textured Crop Taper" class="w-full h-36 object-cover" data-stitch-original-src="ed1217606df49a5d===../../images/haircut_textured_crop.jpg">
+            <div class="p-3 flex flex-col gap-0.5">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Textured Crop</span>
+              <span class="font-body text-body-sm text-primary tabular-nums" data-design-text-token="body-sm">From ₹299 • 40 min</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Top Rated Barbers -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="sec-barbers" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Top Rated Barbers</h2>
+          <a href="../book-appointment/BookAppointment.html" class="font-label text-label-md text-primary" data-design-text-token="label-md">Book now</a>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <a href="../book-appointment/BookAppointment.html" class="rounded-md bg-surface-container border border-outline-variant p-3 flex items-center gap-3 hover:border-primary transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9MGqtF4kcPdEu5D9Mh3RFASwrOZA-_UIbXpIFfHRn14lbu3iVO-3dmfT4ViPyaqUwu4JIktkWB8lBW8ddhVzgJzJzQlg6iwo6RSDxVxHjtXHDmMbBqDFZLHgg96Kdx2BeN263iRkg-n1KCcrl1BWLR108iZMfgYCH4rPWsENkIWELoULWYB1XMjJpz9jpxVsCfejKnP2O-K1MrNVJzoGtBMYgyIqLAY1350a8JB56_8wCmA4" alt="Aarav Verma" class="w-12 h-12 rounded-full object-cover border border-primary shrink-0" data-stitch-original-src="8bb5208da4a08556===../../images/barber_aarav.jpg">
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Aarav Verma</span>
+              <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Fade Expert</span>
+              <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">★ 4.9 (210)</span>
+            </div>
+          </a>
+          <a href="../book-appointment/BookAppointment.html" class="rounded-md bg-surface-container border border-outline-variant p-3 flex items-center gap-3 hover:border-primary transition-colors">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBA5cmavX-q0fDJVg2MNpl8VWcKRqTEKqldko0asOGiNo7B8A-y5qkmvolI52LIdRdyGcUY0l5hCy-iZ556VpJ2qxs0pwy2b7JpzG9PoSv9g5YMGxHb6BjS-4iUDZZqJHm1Evn5sKj4IOZIfG8DI8fsW9zeqrWt7cJkv5boTKhcnGbuvsy1e7qo6BX-4Qub36mfN1iw73DVLIb5p0fUS6LnG8ouHmw-kPQO1WsoSNHDylN0PX_" alt="Vikram Rathore" class="w-12 h-12 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="973df40a7ecd6a43===../../images/barber_vikram.jpg">
+            <div class="min-w-0 flex flex-col">
+              <span class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Vikram Rathore</span>
+              <span class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Beard Stylist</span>
+              <span class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">★ 4.8 (164)</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recently Visited & Special Offers -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 id="sec-recent" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Recently Visited</h2>
+        <a href="../salon-details/SalonDetails.html" class="rounded-md bg-surface-container border border-outline-variant p-3.5 flex items-center gap-3.5 hover:border-primary transition-colors">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1CDIjchzN5ZrNp8Hzbp5s4glSnfvIS1kbuWHP0IoiefGm9msbmRhUvMYXLTZDW5nYUFFJWqC1ctHALJ7jkkeI82dPi4SF3kbbgUermWdGTvMGuKz9m0uX-QSyVUd-YrLzRG0z1hW-Uml3K59vMLk1JLZCkbhHnP4Whawb7F6-e4jE66QbMg01bHIZU87MHYrTGAm4oNE23NKAgOfDDUaQtNDk_-dz6YHDOXvq_7JLDvrS_JR9KLD6BcYq" alt="Sadar Heritage Grooming" class="w-16 h-16 rounded-DEFAULT object-cover shrink-0" data-stitch-original-src="b6b28fb549f62b49===../../images/salon_sadar_studio.jpg">
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <h3 class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">Sadar Heritage Grooming</h3>
+            <p class="font-body text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Kothi Bazar • Last visit 12 Dec</p>
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Repeat Haircut &amp; Beard →</span>
+          </div>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Fixed 5-Tab Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-surface-container border-t border-outline-variant px-2 py-2 grid grid-cols-5 items-center">
+      <a href="../customer-home/CustomerHome.html" aria-current="page" class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <span id="nav-home" class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../search-salons/SearchSalons.html" class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[22px]">search</span>
+        <span id="nav-search" class="font-label text-label-sm" data-design-text-token="label-sm">Search</span>
+      </a>
+      <a href="../my-bookings/MyBookings.html" class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[22px]">calendar_today</span>
+        <span id="nav-bookings" class="font-label text-label-sm" data-design-text-token="label-sm">Bookings</span>
+      </a>
+      <a href="../search-salons/SearchSalons.html" class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[22px]">favorite</span>
+        <span id="nav-fav" class="font-label text-label-sm" data-design-text-token="label-sm">Favourites</span>
+      </a>
+      <a href="../my-bookings/MyBookings.html" class="flex flex-col items-center justify-center gap-1 min-h-[44px] text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[22px]">person</span>
+        <span id="nav-profile" class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    let isHindi = false;
+    function toggleLanguage() {
+      isHindi = !isHindi;
+      document.getElementById('lang-label').textContent = isHindi ? 'हिं | EN' : 'EN | हिं';
+      document.getElementById('location-label').textContent = isHindi ? 'मीनाक्षी चौक, नर्मदापुरम' : 'Meenakshi Chowk, Narmadapuram';
+      document.getElementById('search-placeholder').textContent = isHindi ? 'सैलून, हेयरकट, दाढ़ी खोजें...' : 'Search salons, fade, beard trim...';
+      document.getElementById('hero-title').textContent = isHindi ? 'पहले हेयरकट पर 20% की छूट' : 'Flat 20% Off First Haircut & Beard';
+      document.getElementById('sec-services').textContent = isHindi ? 'लोकप्रिय सेवाएं' : 'Popular Services';
+      document.getElementById('sec-nearby').textContent = isHindi ? 'नज़दीकी सैलून' : 'Nearby Salons';
+      document.getElementById('sec-haircuts').textContent = isHindi ? 'लोकप्रिय हेयरकट' : 'Popular Haircuts';
+      document.getElementById('sec-barbers').textContent = isHindi ? 'शीर्ष रेटेड नाई' : 'Top Rated Barbers';
+      document.getElementById('sec-recent').textContent = isHindi ? 'हाल ही में देखे गए' : 'Recently Visited';
+      document.getElementById('nav-home').textContent = isHindi ? 'होम' : 'Home';
+      document.getElementById('nav-search').textContent = isHindi ? 'खोजें' : 'Search';
+      document.getElementById('nav-bookings').textContent = isHindi ? 'बुकिंग' : 'Bookings';
+      document.getElementById('nav-fav').textContent = isHindi ? 'पसंदीदा' : 'Favourites';
+      document.getElementById('nav-profile').textContent = isHindi ? 'प्रोफ़ाइल' : 'Profile';
+    }
+  </script>
+
+
+</body></html>

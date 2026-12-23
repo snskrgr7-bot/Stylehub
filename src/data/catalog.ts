@@ -1,0 +1,510 @@
+import {
+  AppNotification,
+  Barber,
+  Booking,
+  CustomerProfile,
+  LocationOption,
+  PopularHaircut,
+  PromoOffer,
+  Salon,
+  SalonReview,
+} from '../types';
+
+export const IMAGES = {
+  customerAvatar:
+    'https://lh3.googleusercontent.com/aida/ALJJyrB7LnCYt0f21guaXxT__vOo_Q2W4zdxLloHOA5JsPjvmo9QmA230zPe7kbeTjyTObBBgc0smulepIbNKdzkFphyBfPxxH9TM_5vPx532CDXt8t0g2T79GOPM-A2beHUVjS32bd69ShjDHrLangg6eVsk7TVL-FMNpX4mvZCQvWBdcN4PcjNWQwxLmOfV-eaHrtxEwUsgKGjW2Uuf7kbNfK8QiO23gzPSbbDfPv9cb4OJvdlOi-yIOqx',
+  promoBanner:
+    'https://lh3.googleusercontent.com/aida/ALJJyrArxHO-4-b0nYmfRIMbOhVt9P2zR--pXHzl4FALOGmOIEjrK9Zs7EtAQirPzadBxx-OZYFTLm-1FkLZD3da4EaFU0JL39jxVJ1PP5Ut4H1yL6SBdB9pFkOgfO1gCSFWN7WS450keuQknvvJX_29vnr8_gO0NjZ8MDDKhDyCJaee-Ju4q1BMv4JIY_XGuyDZEcYBkqn269I9lS7_ot-Hvv2pWe42R0oYsHJf-iyCsp0uwgKcEEPgBXTNnOFPsmyY',
+  royalCrown:
+    'https://lh3.googleusercontent.com/aida/ALJJyrCkX9JHab86nQg5LTMJeqZg4tGSa_hPWaY1XdwDakongTxcCcn2R937fLudYZ0RHjbY027cMLI7wd54X1J15sJNZwP3pjeQ8VKU55C0LS313QyzxkPREQPuySZ30GWml37mg8GkLkIsZl4Xf8liI0_4nmLqw5jPV7fLQkvkmzGEUyP-0qQvaFs_B3TLPinfnJFICOOruw0N1X0gLBJZjnO3lrg4HGmBxe_BtCYAPQQI-aZjPZ7Cu513SCg',
+  narmadaLounge:
+    'https://lh3.googleusercontent.com/aida/ALJJyrADbPC9yN8DmW2-xPBWpYKoUkMHYcuJ6oE-X1p2ouItvy0E3kfUw2ObxQTrxmM6DvuBJC2sSQ7lnjEWr4O1W-xIV5ec2tIS1TqYmH0-d6dbdjvIDqgF52m8JoCaTjqp1mqjs9WasxlVvrX1_kXs2ERFC2BwhCROKAEknJCSRvih2bpWPGfBwBLLBzyinIHyhhLek6PcZjEMI9BaxkGY4h9N6xC0F4YEgL0Ck2QIPeqi5lfEZIh0j_R67y8wGEA',
+  skinFade:
+    'https://lh3.googleusercontent.com/aida/ALJJyrBAZWaCGKAOZDF7uI2Rzio6YHB0pR1ziiru_r2X7Yyxi4gpvjIzHn3JvqYSfhiewPsFDTkGyyPMuOpeg5DGADkSpfBtucCbe_ltOmB3JQ2z9Nq18QI9lGY5i1jELhk-oUgFFgnWa-JNxWvDNF4fDMhS-x1jP3p6eWmT-gkOxY-Y8YTTngDY5JeT9T6_aof3HxmlUdUqa3HtO7VSsLeeu_kA_6uFmxao8iP-qVEEz_mBllBYR6Vo6qa1Tss',
+  texturedCrop:
+    'https://lh3.googleusercontent.com/aida/ALJJyrDffm9YXmZLub_81mQCOKK3CCvOzknYXro3t-f0Z9z_8E5C2vm7pBOzlgeJd3tUfHjX35Q1sQ3MUS55a0aOtiYhgif76RzcJlMwMP14REvaU6lgBFUVPBdelIXq0UUzmd1LZ-MHyWp0bLbfoUGUsq4zOYCOli44nfIUEUYEXAw-HiBJBujKDTWmGJ9ewXzLHr3DN9uMqTPdIbr1lyLsdL8kqmcMS_LI3c5-s-8tzbbyAolbLvcOdhP_YSO-Ozet',
+  barberAarav:
+    'https://lh3.googleusercontent.com/aida/ALJJyrB9MGqtF4kcPdEu5D9Mh3RFASwrOZA-_UIbXpIFfHRn14lbu3iVO-3dmfT4ViPyaqUwu4JIktkWB8lBW8ddhVzgJzJzQlg6iwo6RSDxVxHjtXHDmMbBqDFZLHgg96Kdx2BeN263iRkg-n1KCcrl1BWLR108iZMfgYCH4rPWsENkIWELoULWYB1XMjJpz9jpxVsCfejKnP2O-K1MrNVJzoGtBMYgyIqLAY1350a8JB56_8wCmA4',
+  barberVikram:
+    'https://lh3.googleusercontent.com/aida/ALJJyrCBA5cmavX-q0fDJVg2MNpl8VWcKRqTEKqldko0asOGiNo7B8A-y5qkmvolI52LIdRdyGcUY0l5hCy-iZ556VpJ2qxs0pwy2b7JpzG9PoSv9g5YMGxHb6BjS-4iUDZZqJHm1Evn5sKj4IOZIfG8DI8fsW9zeqrWt7cJkv5boTKhcnGbuvsy1e7qo6BX-4Qub36mfN1iw73DVLIb5p0fUS6LnG8ouHmw-kPQO1WsoSNHDylN0PX_',
+  sadarStudio:
+    'https://lh3.googleusercontent.com/aida/ALJJyrD1CDIjchzN5ZrNp8Hzbp5s4glSnfvIS1kbuWHP0IoiefGm9msbmRhUvMYXLTZDW5nYUFFJWqC1ctHALJ7jkkeI82dPi4SF3kbbgUermWdGTvMGuKz9m0uX-QSyVUd-YrLzRG0z1hW-Uml3K59vMLk1JLZCkbhHnP4Whawb7F6-e4jE66QbMg01bHIZU87MHYrTGAm4oNE23NKAgOfDDUaQtNDk_-dz6YHDOXvq_7JLDvrS_JR9KLD6BcYq',
+};
+
+export const LOCATIONS: LocationOption[] = [
+  {
+    id: 'meenakshi-chowk',
+    label: 'Meenakshi Chowk, Narmadapuram',
+    labelHi: 'मीनाक्षी चौक, नर्मदापुरम',
+    landmark: 'Near District Hospital Road',
+    landmarkHi: 'जिला अस्पताल रोड के पास',
+  },
+  {
+    id: 'sadar-bazar',
+    label: 'Sadar Bazar, Narmadapuram',
+    labelHi: 'सदर बाज़ार, नर्मदापुरम',
+    landmark: 'Main Market Circle',
+    landmarkHi: 'मुख्य बाज़ार सर्कल',
+  },
+  {
+    id: 'kothi-bazar',
+    label: 'Kothi Bazar, Narmadapuram',
+    labelHi: 'कोठी बाज़ार, नर्मदापुरम',
+    landmark: 'Opposite Sethani Ghat Lane',
+    landmarkHi: 'सेठानी घाट गली के सामने',
+  },
+  {
+    id: 'civil-lines',
+    label: 'Civil Lines, Narmadapuram',
+    labelHi: 'सिविल लाइन्स, नर्मदापुरम',
+    landmark: 'Near Collectorate Square',
+    landmarkHi: 'कलेक्ट्रेट चौराहे के पास',
+  },
+];
+
+export const PROMO_OFFERS: PromoOffer[] = [
+  {
+    code: 'NARMADA20',
+    title: '20% Off First Haircut & Beard',
+    titleHi: 'पहले हेयरकट व दाढ़ी पर 20% छूट',
+    description: 'Valid on bookings of ₹200 or more. Max savings up to ₹180.',
+    descriptionHi: '₹200 या उससे अधिक की बुकिंग पर मान्य। अधिकतम ₹180 की बचत।',
+    type: 'percent',
+    value: 20,
+    minAmount: 200,
+  },
+  {
+    code: 'FIRST50',
+    title: 'Flat ₹50 Off Grooming',
+    titleHi: 'ग्रूमिंग पर फ्लैट ₹50 छूट',
+    description: 'Instant discount on any haircut, facial, or head massage.',
+    descriptionHi: 'किसी भी हेयरकट, फेशियल या हेड मसाज पर तुरंत छूट।',
+    type: 'flat',
+    value: 50,
+    minAmount: 149,
+  },
+];
+
+export const SALONS: Salon[] = [
+  {
+    id: 'royal-crown',
+    name: "Royal Crown Men's Studio",
+    area: 'Meenakshi Chowk',
+    areaHi: 'मीनाक्षी चौक',
+    address: 'Shop 4, First Floor, Meenakshi Chowk Main Road, Narmadapuram, MP 461001',
+    distanceKm: 0.6,
+    rating: 4.9,
+    reviewCount: 318,
+    startingPrice: 149,
+    verified: true,
+    isOpen: true,
+    hours: '9:00 AM – 9:30 PM',
+    phone: '+91 98260 44120',
+    image: IMAGES.royalCrown,
+    about:
+      "Narmadapuram's flagship precision grooming studio known for clean skin fades, hot-towel beard sculpting, and sanitized single-use blade stations.",
+    aboutHi:
+      'नर्मदापुरम का प्रमुख ग्रूमिंग स्टूडियो जो शार्प स्किन फेड, हॉट-टॉवेल बियर्ड स्कल्प्टिंग और स्वच्छ सेवाओं के लिए प्रसिद्ध है।',
+    amenities: ['AC Lounge', 'Sanitized Tools', 'Wi-Fi', 'Card & UPI'],
+    mapCoords: { x: 46, y: 38 },
+    services: [
+      {
+        id: 'rc-classic-cut',
+        name: 'Classic Haircut',
+        nameHi: 'क्लासिक हेयरकट',
+        category: 'haircut',
+        price: 149,
+        durationMin: 25,
+        description: 'Tailored scissor or clipper cut with warm neck shave and styling.',
+        descriptionHi: 'आपकी पसंद के अनुसार क्लासिक कट और स्टाइलिंग।',
+      },
+      {
+        id: 'rc-skin-fade',
+        name: 'Mid Skin Fade',
+        nameHi: 'मिड स्किन फेड',
+        category: 'haircut',
+        price: 249,
+        durationMin: 35,
+        description: 'Seamless zero-blend fade with sharp line-up and matte clay finish.',
+        descriptionHi: 'क्लीन ज़ीरो ब्लेंड फेड, शार्प लाइन-अप और मैट फिनिश।',
+      },
+      {
+        id: 'rc-textured-crop',
+        name: 'Textured Crop',
+        nameHi: 'टेक्सचर्ड क्रॉप',
+        category: 'haircut',
+        price: 299,
+        durationMin: 40,
+        description: 'Modern layered top with tapered sides and sea-salt blowdry.',
+        descriptionHi: 'टेपर्ड साइड्स के साथ मॉडर्न लेयर्ड टेक्सचर्ड कट।',
+      },
+      {
+        id: 'rc-beard-sculpt',
+        name: 'Royal Beard Sculpt',
+        nameHi: 'रॉयल बियर्ड स्कल्प्ट',
+        category: 'beard',
+        price: 129,
+        durationMin: 20,
+        description: 'Precision razor line-up, steam towel softening, and argan oil finish.',
+        descriptionHi: 'सटीक रेज़र लाइन-अप, स्टीम टॉवेल और ऑयल मसाज।',
+      },
+      {
+        id: 'rc-charcoal-facial',
+        name: 'Charcoal Detox Facial',
+        nameHi: 'चारकोल डिटॉक्स फेशियल',
+        category: 'facial',
+        price: 499,
+        durationMin: 45,
+        description: 'Deep pore cleansing mask with cooling mist and tan removal scrub.',
+        descriptionHi: 'डीप क्लीनिंग चारकोल मास्क और टैन रिमूवल स्क्रब।',
+      },
+      {
+        id: 'rc-head-massage',
+        name: 'Aroma Head Massage',
+        nameHi: 'अरोमा हेड मसाज',
+        category: 'massage',
+        price: 199,
+        durationMin: 25,
+        description: 'Relaxing scalp, temple, and shoulder tension release with almond oil.',
+        descriptionHi: 'बादाम तेल से तनाव मुक्त करने वाली सिर और कंधे की मालिश।',
+      },
+    ],
+  },
+  {
+    id: 'narmada-lounge',
+    name: 'Narmada Gents Lounge',
+    area: 'Sadar Bazar',
+    areaHi: 'सदर बाज़ार',
+    address: '12, Near Clock Tower, Sadar Bazar, Narmadapuram, MP 461001',
+    distanceKm: 1.2,
+    rating: 4.7,
+    reviewCount: 204,
+    startingPrice: 120,
+    verified: true,
+    isOpen: true,
+    hours: '8:30 AM – 9:00 PM',
+    phone: '+91 97550 88210',
+    image: IMAGES.narmadaLounge,
+    about:
+      'Relaxed contemporary men’s lounge offering honest pricing, swift walk-in and booked slots, and traditional herbal head massages.',
+    aboutHi:
+      'किफ़ायती दामों पर आधुनिक हेयरकट, दाढ़ी सेटिंग और पारंपरिक हर्बल मसाज के लिए भरोसेमंद सैलून।',
+    amenities: ['AC Lounge', 'Parking', 'Card & UPI'],
+    mapCoords: { x: 70, y: 55 },
+    services: [
+      {
+        id: 'nl-haircut',
+        name: 'Signature Taper Cut',
+        nameHi: 'सिग्नेचर टेपर कट',
+        category: 'haircut',
+        price: 120,
+        durationMin: 25,
+        description: 'Clean everyday taper cut with hair wash and blowdry.',
+        descriptionHi: 'हेयर वॉश और ब्लोड्राई के साथ साफ़ टेपर हेयरकट।',
+      },
+      {
+        id: 'nl-beard',
+        name: 'Clean Shave & Trim',
+        nameHi: 'क्लीन शेव और ट्रिम',
+        category: 'beard',
+        price: 99,
+        durationMin: 15,
+        description: 'Close lather shave or balanced beard trim with soothing balm.',
+        descriptionHi: 'आरामदायक शेव या संतुलित दाढ़ी ट्रिम।',
+      },
+      {
+        id: 'nl-dtan',
+        name: 'Gold De-Tan Facial',
+        nameHi: 'गोल्ड डी-टैन फेशियल',
+        category: 'facial',
+        price: 399,
+        durationMin: 40,
+        description: 'Brightening pack designed to refresh sun-exposed skin.',
+        descriptionHi: 'धूप से थकी त्वचा को तरोताज़ा करने वाला फेशियल।',
+      },
+      {
+        id: 'nl-champi',
+        name: 'Herbal Champi Massage',
+        nameHi: 'हर्बल चंपी मसाज',
+        category: 'massage',
+        price: 149,
+        durationMin: 20,
+        description: 'Traditional invigorating warm oil head massage.',
+        descriptionHi: 'गर्म तेल से पारंपरिक ताज़गी भरी चंपी।',
+      },
+    ],
+  },
+  {
+    id: 'sadar-heritage',
+    name: 'Sadar Heritage Grooming',
+    area: 'Kothi Bazar',
+    areaHi: 'कोठी बाज़ार',
+    address: '8, Heritage Lane, Kothi Bazar, Narmadapuram, MP 461001',
+    distanceKm: 1.8,
+    rating: 4.8,
+    reviewCount: 169,
+    startingPrice: 160,
+    verified: true,
+    isOpen: true,
+    hours: '9:30 AM – 9:00 PM',
+    phone: '+91 94251 77309',
+    image: IMAGES.sadarStudio,
+    about:
+      'Classic barbering craftsmanship blended with modern styling products. Favourite spot for groom prep and executive trims.',
+    aboutHi:
+      'पारंपरिक नाई कला और आधुनिक स्टाइलिंग का संगम। ग्रूम प्रेप और एग्जीक्यूटिव कट्स के लिए पसंद किया जाने वाला स्थान।',
+    amenities: ['AC Lounge', 'Tea & Coffee', 'Sanitized Tools', 'UPI'],
+    mapCoords: { x: 25, y: 66 },
+    services: [
+      {
+        id: 'sh-exec-cut',
+        name: 'Executive Haircut',
+        nameHi: 'एग्जीक्यूटिव हेयरकट',
+        category: 'haircut',
+        price: 160,
+        durationMin: 30,
+        description: 'Structured side-part or scissor crop tailored to face shape.',
+        descriptionHi: 'चेहरे के आकार के अनुसार सटीक हेयरकट और सेटिंग।',
+      },
+      {
+        id: 'sh-combo',
+        name: 'Haircut & Beard Combo',
+        nameHi: 'हेयरकट और दाढ़ी कॉम्बो',
+        category: 'beard',
+        price: 269,
+        durationMin: 45,
+        description: 'Complete haircut, beard shaping, wash, and hot towel finish.',
+        descriptionHi: 'पूरा हेयरकट, दाढ़ी शेपिंग, वॉश और हॉट टॉवेल फिनिश।',
+      },
+      {
+        id: 'sh-facial',
+        name: 'Hydrating Men Facial',
+        nameHi: 'हाइड्रेटिंग मेन्स फेशियल',
+        category: 'facial',
+        price: 549,
+        durationMin: 50,
+        description: 'Soothing hydration treatment with steam extraction and facial massage.',
+        descriptionHi: 'स्टीम और फेशियल मसाज के साथ हाइड्रेटिंग ट्रीटमेंट।',
+      },
+      {
+        id: 'sh-shoulder',
+        name: 'Neck & Shoulder Relief',
+        nameHi: 'गर्दन व कंधे की मसाज',
+        category: 'massage',
+        price: 229,
+        durationMin: 25,
+        description: 'Targeted pressure massage for upper back, shoulders, and scalp.',
+        descriptionHi: 'सिर, गर्दन और कंधों के तनाव को दूर करने वाली मसाज।',
+      },
+    ],
+  },
+];
+
+export const POPULAR_HAIRCUTS: PopularHaircut[] = [
+  {
+    id: 'ph-skin-fade',
+    name: 'Mid Skin Fade',
+    nameHi: 'मिड स्किन फेड',
+    price: 249,
+    durationMin: 35,
+    image: IMAGES.skinFade,
+    salonId: 'royal-crown',
+    serviceId: 'rc-skin-fade',
+  },
+  {
+    id: 'ph-textured-crop',
+    name: 'Textured Crop',
+    nameHi: 'टेक्सचर्ड क्रॉप',
+    price: 299,
+    durationMin: 40,
+    image: IMAGES.texturedCrop,
+    salonId: 'royal-crown',
+    serviceId: 'rc-textured-crop',
+  },
+];
+
+export const BARBERS: Barber[] = [
+  {
+    id: 'aarav-verma',
+    salonId: 'royal-crown',
+    name: 'Aarav Verma',
+    role: 'Fade Expert',
+    roleHi: 'फेड एक्सपर्ट',
+    rating: 4.9,
+    reviewCount: 210,
+    experienceYears: 7,
+    avatar: IMAGES.barberAarav,
+    specialties: ['Skin Fade', 'Textured Crop', 'Sharp Line-up'],
+  },
+  {
+    id: 'vikram-rathore',
+    salonId: 'royal-crown',
+    name: 'Vikram Rathore',
+    role: 'Beard Stylist',
+    roleHi: 'बियर्ड स्टाइलिस्ट',
+    rating: 4.8,
+    reviewCount: 164,
+    experienceYears: 6,
+    avatar: IMAGES.barberVikram,
+    specialties: ['Beard Sculpting', 'Hot Towel Shave', 'Facial'],
+  },
+  {
+    id: 'kabir-joshi',
+    salonId: 'narmada-lounge',
+    name: 'Kabir Joshi',
+    role: 'Senior Stylist',
+    roleHi: 'सीनियर स्टाइलिस्ट',
+    rating: 4.7,
+    reviewCount: 128,
+    experienceYears: 5,
+    avatar: IMAGES.narmadaLounge,
+    specialties: ['Taper Cut', 'De-Tan', 'Champi Massage'],
+  },
+  {
+    id: 'devansh-tiwari',
+    salonId: 'sadar-heritage',
+    name: 'Devansh Tiwari',
+    role: 'Master Barber',
+    roleHi: 'मास्टर बार्बर',
+    rating: 4.8,
+    reviewCount: 142,
+    experienceYears: 9,
+    avatar: IMAGES.sadarStudio,
+    specialties: ['Executive Cut', 'Classic Scissor', 'Groom Prep'],
+  },
+];
+
+export const INITIAL_REVIEWS: SalonReview[] = [
+  {
+    id: 'rev-1',
+    salonId: 'royal-crown',
+    author: 'Aditya Dubey',
+    rating: 5,
+    date: '14 Dec 2026',
+    service: 'Mid Skin Fade',
+    comment: 'Aarav nailed the fade blend cleanly. Zero waiting time when booked through StyleHub.',
+  },
+  {
+    id: 'rev-2',
+    salonId: 'royal-crown',
+    author: 'Prateek Mishra',
+    rating: 5,
+    date: '10 Dec 2026',
+    service: 'Royal Beard Sculpt',
+    comment: 'Super hygienic setup and the hot towel beard finish felt refreshing.',
+  },
+  {
+    id: 'rev-3',
+    salonId: 'narmada-lounge',
+    author: 'Saurabh Rajput',
+    rating: 5,
+    date: '11 Dec 2026',
+    service: 'Signature Taper Cut',
+    comment: 'Great value for money right in Sadar Bazar. Quick and neat service.',
+  },
+  {
+    id: 'rev-4',
+    salonId: 'sadar-heritage',
+    author: 'Rohan Sharma',
+    rating: 5,
+    date: '12 Dec 2026',
+    service: 'Haircut & Beard Combo',
+    comment: 'Consistent executive cut every time. Calm vibe and polite staff.',
+  },
+];
+
+export const INITIAL_CUSTOMER: CustomerProfile = {
+  name: 'Rohan Sharma',
+  phone: '+91 98265 11204',
+  email: 'rohan.sharma@example.com',
+  avatar: IMAGES.customerAvatar,
+  smsReminders: true,
+  offerAlerts: true,
+};
+
+export function getRelativeDateISO(daysFromToday: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + daysFromToday);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+export const INITIAL_BOOKINGS: Booking[] = [
+  {
+    id: 'SH-4821',
+    salonId: 'royal-crown',
+    salonName: "Royal Crown Men's Studio",
+    salonArea: 'Meenakshi Chowk',
+    salonImage: IMAGES.royalCrown,
+    serviceIds: ['rc-skin-fade', 'rc-beard-sculpt'],
+    serviceNames: ['Mid Skin Fade', 'Royal Beard Sculpt'],
+    barberId: 'aarav-verma',
+    barberName: 'Aarav Verma',
+    dateISO: getRelativeDateISO(1),
+    timeSlot: '5:30 PM',
+    subtotal: 378,
+    discount: 76,
+    total: 302,
+    promoCode: 'NARMADA20',
+    paymentMethod: 'salon',
+    customerName: 'Rohan Sharma',
+    customerPhone: '+91 98265 11204',
+    status: 'upcoming',
+    createdAt: '2026-12-22T10:15:00Z',
+  },
+  {
+    id: 'SH-4610',
+    salonId: 'sadar-heritage',
+    salonName: 'Sadar Heritage Grooming',
+    salonArea: 'Kothi Bazar',
+    salonImage: IMAGES.sadarStudio,
+    serviceIds: ['sh-combo'],
+    serviceNames: ['Haircut & Beard Combo'],
+    barberId: 'devansh-tiwari',
+    barberName: 'Devansh Tiwari',
+    dateISO: '2026-12-12',
+    timeSlot: '11:30 AM',
+    subtotal: 269,
+    discount: 0,
+    total: 269,
+    paymentMethod: 'upi',
+    customerName: 'Rohan Sharma',
+    customerPhone: '+91 98265 11204',
+    status: 'completed',
+    createdAt: '2026-12-11T08:00:00Z',
+    reviewed: true,
+  },
+];
+
+export const INITIAL_NOTIFICATIONS: AppNotification[] = [
+  {
+    id: 'notif-1',
+    title: 'Upcoming appointment tomorrow',
+    titleHi: 'कल आपका अपॉइंटमेंट है',
+    body: "Mid Skin Fade & Beard at Royal Crown Men's Studio at 5:30 PM.",
+    bodyHi: 'रॉयल क्राउन मेन्स स्टूडियो में शाम 5:30 बजे मिड स्किन फेड और दाढ़ी।',
+    time: '2h ago',
+    read: false,
+    type: 'reminder',
+  },
+  {
+    id: 'notif-2',
+    title: 'Flat 20% off with NARMADA20',
+    titleHi: 'NARMADA20 से फ्लैट 20% की छूट',
+    body: 'Valid today across partner salons in Meenakshi Chowk & Sadar Bazar.',
+    bodyHi: 'मीनाक्षी चौक और सदर बाज़ार के पार्टनर सैलून में आज मान्य।',
+    time: '1d ago',
+    read: false,
+    type: 'offer',
+  },
+];
+
+export const TIME_SLOTS = {
+  morning: ['9:00 AM', '9:30 AM', '10:00 AM', '10:30 AM', '11:00 AM', '11:30 AM'],
+  afternoon: ['12:30 PM', '1:30 PM', '2:30 PM', '3:30 PM', '4:00 PM'],
+  evening: ['5:00 PM', '5:30 PM', '6:30 PM', '7:00 PM', '7:30 PM', '8:30 PM'],
+};
+
+export const UNAVAILABLE_SLOTS = new Set(['10:30 AM', '1:30 PM', '7:00 PM']);

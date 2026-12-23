@@ -1,0 +1,293 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Locked registry of verified administrators. Client writes are forbidden.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Non-PII public user profile and display preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["customer", "owner"] },
+        "language": { "type": "string", "enum": ["en", "hi"] },
+        "locationId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "language", "locationId", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated PII document accessible only to the user and Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "smsReminders": { "type": "boolean" },
+        "offerAlerts": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "smsReminders", "offerAlerts", "createdAt", "updatedAt"]
+    },
+    "SalonOwner": {
+      "title": "SalonOwner",
+      "description": "Business registration record tying an authenticated owner UID to a salon.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "businessName", "salonId", "verified", "createdAt", "updatedAt"]
+    },
+    "Salon": {
+      "title": "Salon",
+      "description": "Public salon listing managed strictly by its ownerId or Admin.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "area": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "areaHi": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "distanceKm": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "startingPrice": { "type": "number" },
+        "verified": { "type": "boolean" },
+        "isOpen": { "type": "boolean" },
+        "hours": { "type": "string", "maxLength": 60 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "image": { "type": "string", "maxLength": 500 },
+        "about": { "type": "string", "maxLength": 600 },
+        "aboutHi": { "type": "string", "maxLength": 600 },
+        "amenities": { "type": "array", "description": "Bounded max 10 string items" },
+        "mapX": { "type": "number" },
+        "mapY": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId", "name", "area", "address", "distanceKm",
+        "rating", "reviewCount", "startingPrice", "verified",
+        "isOpen", "hours", "phone", "image", "about", "amenities",
+        "mapX", "mapY", "createdAt", "updatedAt"
+      ]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Grooming service inside a salon subcollection.",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "nameHi": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "enum": ["haircut", "beard", "facial", "massage"] },
+        "price": { "type": "number" },
+        "durationMin": { "type": "number" },
+        "description": { "type": "string", "maxLength": 300 },
+        "descriptionHi": { "type": "string", "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "salonId", "ownerId", "name", "category", "price",
+        "durationMin", "description", "active", "createdAt", "updatedAt"
+      ]
+    },
+    "Barber": {
+      "title": "Barber",
+      "description": "Barber or staff member inside a salon subcollection.",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "maxLength": 60 },
+        "roleHi": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "experienceYears": { "type": "number" },
+        "avatar": { "type": "string", "maxLength": 500 },
+        "specialties": { "type": "array", "description": "Bounded max 6 string items" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "salonId", "ownerId", "name", "role", "rating",
+        "reviewCount", "experienceYears", "avatar", "specialties",
+        "active", "createdAt", "updatedAt"
+      ]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Appointment record shared between customer and salon owner without exposing customer email/phone PII.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "salonOwnerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "salonName": { "type": "string", "maxLength": 100 },
+        "salonArea": { "type": "string", "maxLength": 80 },
+        "salonImage": { "type": "string", "maxLength": 500 },
+        "serviceIds": { "type": "array", "description": "Bounded 1..10 service ID strings" },
+        "serviceNames": { "type": "array", "description": "Bounded 1..10 service name strings" },
+        "barberId": { "type": "string", "maxLength": 128 },
+        "barberName": { "type": "string", "maxLength": 80 },
+        "dateISO": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "timeSlot": { "type": "string", "maxLength": 16 },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "total": { "type": "number" },
+        "promoCode": { "type": "string", "maxLength": 24 },
+        "paymentMethod": { "type": "string", "enum": ["salon", "upi"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "verified", "refunded"] },
+        "status": { "type": "string", "enum": ["upcoming", "completed", "cancelled"] },
+        "reviewed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "customerId", "customerName", "salonId", "salonOwnerId",
+        "salonName", "salonArea", "salonImage", "serviceIds", "serviceNames",
+        "barberName", "dateISO", "timeSlot", "subtotal", "discount", "total",
+        "paymentMethod", "paymentStatus", "status", "reviewed", "createdAt", "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment ledger record linked to a booking. Client creates must start as pending.",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "salonOwnerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["INR"] },
+        "method": { "type": "string", "enum": ["salon", "upi"] },
+        "status": { "type": "string", "enum": ["pending", "verified", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bookingId", "customerId", "salonId", "salonOwnerId",
+        "amount", "currency", "method", "status", "createdAt", "updatedAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Public customer review linked to a salon and booking.",
+      "type": "object",
+      "properties": {
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "serviceName": { "type": "string", "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonId", "bookingId", "authorId", "authorName", "serviceName", "rating", "comment", "createdAt"]
+    },
+    "Favourite": {
+      "title": "Favourite",
+      "description": "Private saved salon or barber belonging strictly to userId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["salon", "barber"] },
+        "targetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "salonId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetType", "targetId", "salonId", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Private notification for a specific userId.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "titleHi": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 300 },
+        "bodyHi": { "type": "string", "maxLength": 320 },
+        "type": { "type": "string", "enum": ["booking", "offer", "reminder"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Locked admin UID registry. No client writes allowed."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public-safe user profile without email or phone."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII subcollection isolated strictly to userId and Admin."
+    },
+    "/salonOwners/{ownerId}": {
+      "schema": { "$ref": "#/entities/SalonOwner" },
+      "description": "Salon owner registration record."
+    },
+    "/salons/{salonId}": {
+      "schema": { "$ref": "#/entities/Salon" },
+      "description": "Public salon listings managed by ownerId or Admin."
+    },
+    "/salons/{salonId}/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Services offered by a salon."
+    },
+    "/salons/{salonId}/barbers/{barberId}": {
+      "schema": { "$ref": "#/entities/Barber" },
+      "description": "Barbers and staff of a salon."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer appointments shared with the target salon owner (no customer email/phone)."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Pending/verified payment ledger tied to bookings."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews for salons."
+    },
+    "/favourites/{favouriteId}": {
+      "schema": { "$ref": "#/entities/Favourite" },
+      "description": "Private customer favourites for salons and barbers."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Private notifications per user."
+    }
+  }
+}

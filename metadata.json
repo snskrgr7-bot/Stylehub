@@ -1,0 +1,6 @@
+{
+  "name": "StyleHub",
+  "description": "Discover top-rated men's salons, barbers, and grooming services in Narmadapuram and book appointments instantly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

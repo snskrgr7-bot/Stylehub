@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Note: Cloud Storage bucket activation requires manual opt-in in Firebase Console.
+// Deploy these rules after enabling Storage: firebase deploy --only storage
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isValidImage(maxBytes) {
+      return request.resource.size > 0
+        && request.resource.size <= maxBytes
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    // Customer profile avatars: public read for avatar display, owner-only write (<= 2MB)
+    match /avatars/{userId}/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn()
+        && request.auth.uid == userId
+        && isValidImage(2 * 1024 * 1024);
+      allow delete: if isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Salon & barber images: public read, owner-scoped write (<= 5MB)
+    match /salons/{ownerId}/{salonId}/{fileName} {
+      allow read: if true;
+      allow write: if isSignedIn()
+        && request.auth.uid == ownerId
+        && isValidImage(5 * 1024 * 1024);
+      allow delete: if isSignedIn() && request.auth.uid == ownerId;
+    }
+  }
+}

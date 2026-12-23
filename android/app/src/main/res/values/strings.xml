@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">StyleHub</string>
+    <string name="title_activity_main">StyleHub</string>
+    <string name="package_name">com.stylehub.narmadapuram</string>
+    <string name="custom_url_scheme">com.stylehub.narmadapuram</string>
+</resources>
